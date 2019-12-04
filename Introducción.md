@@ -1,0 +1,4 @@
+### Introducción
+Se trata de un rover que tiene la tarea de encontrar 1 objeto en un área desconocida, implementando reconocimiento de objetos con inteligencia artificial decide si es el objeto o no, ademas de determinar por donde ir automáticamente, de esta manera se puede optar por usarlo manualmente o no.
+
+La idea es usar una raspberry pi que mande los datos de la cámara por un arreglo a una PC que tome este arreglo y lo pase por el modelo de reconocimiento de objetos, se ha hecho pruebas con 3 frameworks y el mas estable y/o compatible se determino como Darknet + YOLO (You Only Look Once), aunque también Tensorflow.js es una buena opción para comenzar, aunque lamentablemente dependería de internet para funcionar
