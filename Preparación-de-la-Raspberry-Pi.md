@@ -1,17 +1,23 @@
 ### Preparando Raspbian
-Para comenzar se necesita instalar un sistema operativo en la Raspberry Pi, se opto por usar la version no grafica de Raspbian Buster, SO basado en Debian Buster. 
-<br/><br/>Se necesita descargar la imagen del SO [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) desde su pagina oficial.
-<br/><br/>Una vez descargado debe cargarse en una microSD o tarjeta SD para su booteo en la Raspberry Pi, para ello se empleo el software <br/> [BalenaEtcher](https://www.balena.io/etcher/)
+Para comenzar se necesita instalar un sistema operativo en la Raspberry Pi, se opto por usar Raspbian Buster, SO basado en Debian Buster. 
+<br/>Se necesita descargar la imagen del SO [Raspbian](https://www.raspberrypi.org/downloads/raspbian/) desde su pagina oficial.
+<br/><br/>Una vez descargado debe cargarse en una microSD o tarjeta SD para su booteo en la Raspberry Pi, para ello se empleo el software [BalenaEtcher](https://www.balena.io/etcher/)<br/>
 Con BalenaEtcher se selecciona la imagen .iso, la tarjeta microSD o SD y se inicia el proceso.
 <br/><b>NOTA: ASEGURATE DE NO TENER NADA EN LA TARJETA MICROSD O SD, YA QUE SE FORMATEARA CON ESTE PROCESO</b>
-<br/><br/>Al finalizar el proceso, retira la SD y colocala en la Raspberry Pi.
+<br/><br/> A partir de aquí habra 2 formas de configurar el sistema operativo, una con la __interfaz gráfica__ usando un raton, teclado y pantalla obligatoria, o de manera remota con la __terminal__ aprovechando la conexión SSH. Se recomienda la opción directa a SSH pero se explicaran las 2 maneras en esta guía.
 
-### Configurando la Raspberry Pi
+1. [Interfaz Gráfica](#interfaz-gráfica)
+2. [Terminal](#termi)
+
+
+
+### Interfaz Gráfica
 La primera vez necesitaras un teclado y mouse ademas de un monitor y cable HDMI y/o RCA (dependiendo del modelo de la Raspberry Pi) para configurarlo gráficamente, después de deshabilitara la interfaz gráfica para ahorrar recursos y se creara una conexión SSH inalambrica para su control desde la PC o laptop <br/>
 
-Conecta la Raspberry Pi al monitor con el cable HDMI o RCA </br>
-Conecta la Raspberry Pi a una fuente de alimentacion con el cable Micro USB </br>
-Conecta el teclado y el Mouse a la Raspberry Pi mediante USB </br>
+Coloca la tarjeta SD/MicroSD en la Raspberry Pi<br/>
+Conecta la Raspberry Pi al monitor con el cable HDMI o RCA <br/>
+Conecta la Raspberry Pi a una fuente de alimentacion con el cable Micro USB <br/>
+Conecta el teclado y el Mouse a la Raspberry Pi mediante USB <br/>
 Espera a que inicie el sistema operativo y configura el idioma, pais, nombre de usuario, etc... 
 
 ![escritorio](https://github.com/Ellakej/rover_finder/blob/master/assets/img1.png)
