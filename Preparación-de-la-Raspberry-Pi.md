@@ -20,11 +20,11 @@ Conecta la Raspberry Pi a una fuente de alimentacion con el cable Micro USB <br/
 Conecta el teclado y el Mouse a la Raspberry Pi mediante USB <br/>
 Espera a que inicie el sistema operativo y configura el idioma, pais, nombre de usuario, etc... 
 
-![escritorio](https://github.com/Ellakej/rover_finder/blob/master/assets/img1.png)
+![escritorio](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/gui/img1.png)
 
 <br/>Una vez que la configuracion inicial este finalizada y te encuentres en el escritorio abre la configuracion de la raspberry pi y activa la conexion SSH en la pestaña Interfaces <br/>
 
-![ssh](https://github.com/Ellakej/rover_finder/blob/master/assets/img.png)
+![ssh](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/gui/img.png)
 
 <br/>Te pedira que reinicies, acepta y al reiniciar configura una tarjeta de red y conectala a una red WiFi (aqui es donde entra el punto de acceso).
 
@@ -38,11 +38,11 @@ Falta deshabilitar el booteo con GUI para ahorrar recursos, para esto escribe
 sudo raspi-config
 ````
 Entraras a la Raspberry Pi Software Configuration Tool, ahi selecciona <b>Boot Options</b> </br>
-![raspyconfig](https://github.com/Ellakej/rover_finder/blob/master/assets/img3.png)
+![raspyconfig](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/gui/img3.png)
 <br/><br/> Despues selecciona Desktop/CLI
-![desktop](https://github.com/Ellakej/rover_finder/blob/master/assets/img4.png)
+![desktop](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/gui/img4.png)
 <br/><br/> Finalmente selecciona Console Autologin, para evitar introducir la contraseña cada vez que se inicie la Raspberry Pi
-![autologin](https://github.com/Ellakej/rover_finder/blob/master/assets/img5.png)
+![autologin](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/gui/img5.png)
 <br/><br/> Cuando termines no olvides darle en Finalizar y aceptar el reinicio del sistema, la proxima vez que inicie el sistema ya sera directo a la linea de comandos.
 
 <br/><br/>
@@ -56,6 +56,7 @@ touch ssh
 ````
 touch wpa_supplicant.conf
 ````
+![archivos](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/createarch.png)
 <br/>El archivo llamado SSH solo habilitara el ssh durante el inicio de la raspberry sin necesidad de usar la interfaz gráfica de la misma para habilitarlo, mientras que en el wpa_supplicant.conf si que debemos editarla y colocar los datos de la red wifi a la que se conectara, de este modo
 ````
 country=mx
@@ -68,14 +69,19 @@ network={
  psk="Contraseña de la red"
 }
 ````
-Donde _country_ se refiere al país de procedencia, esto es porque algunos paises usan diferentes frecuencias para operar con wifi, el código se extrae de la [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements)
+![codigo](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/wpaconf.png)
+
+<br/>Donde _country_ se refiere al país de procedencia, esto es porque algunos paises usan diferentes frecuencias para operar con wifi, el código se extrae de la [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements)
 <br/>SSID es donde ira la SSID de tu red
 <br/>Y también se sustituye por la contraseña en psk
 <br/><br/>Una vez hecho eso retira la MicroSD/SD de la PC e introdúcela en la Raspberry Pi. 
 <br/>La primera vez tardara un poco y se reiniciara, es porque esta expandiendo los archivos, pero cuando este listo debe conectarse automáticamente a la red wifi con el que se configuro el wpa_supplicant, así que con la PC conectada a la misma red deberas descargar y usar una herramienta llamada [Wireshark](https://www.wireshark.org/download.html) para escanear los dispositivos conectados a tu red.
 
+![wiredesc](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/wiredown.png)
 
 <br/><br/>Con el wireshark descargado e instalado, ábrelo y deja escanenando el wifi, si no detecta la raspberry pi, es posiblemente porque el handshake ya ocurrió y la raspberry pi no esta enviando ni recibiendo paquetes de internet, por lo que deberías desconectar y volver a conectar la raspberry pi hasta que aparezca el handshake en el wireshark y muestre su dirección IP.
+
+![wirescan](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/wirescan.png)
 
 <br/><br/>Con la IP lista necesitamos realizar una conexion SSH con la Raspberry Pi usando el siguente comando desde la terminal (Mac OS X / Linux)
 ````
@@ -86,24 +92,35 @@ Donde "direccion IP" __sin comillas__ se sustituye por la IP de la Raspberry Pi 
 <br/><br/>Y finalmente introduce la contraseña por defecto __raspberry__ para iniciar sesion.
 <br/>Observaras el prompt de la Raspberry Pi
 
+![piprompt](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/sshcon.png)
+
 <br/><br/>Una vez que estes en el prompt es necesario hacer la configuracion inicial. 
 <br/>Para comenzar cambia la contraseña de la Raspberry Pi escribiendo
 ````
 passwd
 ````
-Tras introducir este comando te preguntara por la contraseña actual, la cual es __raspberry__, y despues que repitas 2 veces la nueva contraseña, elige una que no olvides.
+Tras introducir este comando te preguntara por la contraseña actual, la cual es __raspberry__, y despues que repitas 2 veces la nueva contraseña, __elige una que no olvides__.
 
-<br/><br/>Con la nueva contraseña lista, habra que configurar la Raspberry Pi para que no inicie la sesion grafica al encender, asi como activar el I2C, Camara, Serial, etc...
+<br/>Con la nueva contraseña lista, habra que configurar la Raspberry Pi para que no inicie la sesion grafica al encender, asi como activar el I2C, Camara, Serial, etc...
 <br/>Escribe
 ````
 sudo raspi-config
 ````
 Te abrira un panel como este
+
+![raspiconf](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/raspi1.png)
+
 <br/><br/>Selecciona **Interfacing Options**
 <br/>En el siguiente menu selecciona y activa **Camera**, **I2C**, **Serial** y **Remote GPIO**
+
+![confactiv](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/raspi2.png)
+
 <br/><br/>Regresa al menu principal y ahora ve a Boot Options y selecciona Desktop/CLI
-![desktop](https://github.com/Ellakej/rover_finder/blob/master/assets/img4.png)
+![desktop](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/gui/img4.png)
 <br/><br/>Y selecciona Console Autologin
-![autologin](https://github.com/Ellakej/rover_finder/blob/master/assets/img5.png)
+![autologin](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/gui/img5.png)
 <br/><br/>Finalmente selecciona la opcion __Finish__ y acepta cuando te pregunte si deseas reiniciar.
+
+![rebootpi](https://github.com/Ellakej/Rover_Explorer/blob/master/assets/initraspy/terminal/raspi3.png)
+
 <br/>¡Ya esta lista la Raspberry Pi para trabajar!
