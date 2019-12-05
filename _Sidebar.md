@@ -1,5 +1,3 @@
-[Inicio](https://github.com/Ellakej/Rover_Explorer/wiki/Inicio)
-
 [Introducción](https://github.com/Ellakej/Rover_Explorer/wiki/Introducci%C3%B3n)
 
 [Flujo de Trabajo](https://github.com/Ellakej/Rover_Explorer/wiki/Flujo-de-Trabajo)
