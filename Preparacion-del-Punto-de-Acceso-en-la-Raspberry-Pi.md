@@ -2,7 +2,7 @@ Para poder hacer una comunicacion directa entre el rover y el dispositivo contro
 
 __NOTA: Para los que tengan Raspberry Pi sin modulo WiFi, tendran que usar una antena de red externa para configurar el punto de acceso, añadiendo mas espacio__
 
-### Configurando el Punto de Acceso
+### Establecer una IP Estatica
 
 El primer paso es darle una IP estatica a la Raspberry Pi, para hacer eso, edita `/etc/dhcpcd.conf`  y añade lo siguiente
 ````
